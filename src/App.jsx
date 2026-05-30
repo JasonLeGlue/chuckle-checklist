@@ -1,8 +1,9 @@
 import "./App.css"
-import { useState, useEffect } from "react"
+import { useState } from "react"
+import { postJoke } from "./services/jokeService.js"
 
 export const App = () => {
-  const [jokeEntry, setJokeEntry] = useState("Enter joke here: ")
+  const [jokeEntry, setJokeEntry] = useState("")
 
   return <>
           <div className="app-heading">
@@ -18,6 +19,7 @@ export const App = () => {
               console.log(jokeEntry)
             }}
           />
+          <button onClick={() => {postJoke(jokeEntry)}}>Har Har!</button>
 
         </>
 }

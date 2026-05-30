@@ -11,7 +11,7 @@ export const postJoke = async (jokeText) => {
     }),
   });
 
-  const newJoke = response.JSON();
+  const newJoke = response.json();
 
   return newJoke;
 };
