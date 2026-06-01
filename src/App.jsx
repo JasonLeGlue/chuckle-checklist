@@ -1,10 +1,30 @@
 import "./App.css"
 import stevePic from "./assets/steve.png"
-import { useState } from "react"
-import { postJoke } from "./services/jokeService.js"
+import { useState, useEffect } from "react"
+import { postJoke, getAllJokes } from "./services/jokeService.js"
 
 export const App = () => {
   const [jokeEntry, setJokeEntry] = useState("")
+  const [allJokes, setAllJokes] = useState([])
+  const [toldJokes, setToldJokes] = useState([])
+  const [untoldJokes, setUntoldJokes] = useState([])
+  
+  useEffect(() => {
+    getAllJokes().then(jokesArray => {setAllJokes(jokesArray)
+      console.log("jokes set")
+    })
+  }, [])
+
+  useEffect(() => {
+    const toldJokesArray = allJokes.filter(joke => joke.told === true)
+    setToldJokes(toldJokesArray)
+  }, [allJokes])
+
+  useEffect(() => {
+    const untoldJokesArray = allJokes.filter(joke => joke.told === false)
+    setUntoldJokes(untoldJokesArray)
+  }, [allJokes])
+
 
   return <>
           <div className="app-heading">
