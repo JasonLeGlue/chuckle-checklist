@@ -27,26 +27,56 @@ export const App = () => {
 
 
   return <>
-          <div className="app-heading">
-            <div className="app-heading-circle">
-              <img className="app-logo" src={stevePic} alt="Good job Steve" />
+          <div className="app-container">
+            <div className="app-heading">
+              <div className="app-heading-circle">
+                <img className="app-logo" src={stevePic} alt="Good job Steve" />
+              </div>
+              <h1 className="app-heading-text">Chuckle Checklist</h1>
             </div>
-            <h1 className="app-heading-text">Header</h1>
-          </div>
-          <div className="joke-add-form">
-            <input
-              className="joke-input"
-              type="text"
-              placeholder="New One Liner"
-              value={jokeEntry}
-              onChange={(event) => {
-                setJokeEntry(event.target.value)
-              }}
-            />
-            <button className="joke-input-submit" onClick={() => {
-              postJoke(jokeEntry)
-              setJokeEntry("")
-              }}>Har Har!</button>
+            <div className="joke-add-form">
+              <h2>Add Joke</h2>
+              <input
+                className="joke-input"
+                type="text"
+                placeholder="New One Liner"
+                value={jokeEntry}
+                onChange={(event) => {
+                  setJokeEntry(event.target.value)
+                }}
+              />
+              <button className="joke-input-submit" onClick={() => {
+                postJoke(jokeEntry)
+                setJokeEntry("")
+                }}>Add</button>
+            </div>
+            <div className="joke-lists-container">
+              <div className="joke-list-container">
+                <h2>
+                  Untold
+                  <span className="untold-count"></span>
+                  <ul>
+                    {untoldJokes.map((joke) => {
+                      return (<li className="joke-list-item"><p className="joke-list-item-text">{joke.text}</p></li>
+                      )
+                    })}
+                  </ul>
+                </h2>
+              </div>
+              <div className="joke-list-container">
+                <h2>
+                  Told
+                  <span className="told-count"></span>
+                  <ul>
+                    {toldJokes.map((joke) => {
+                      return (<li className="joke-list-item"><p className="joke-list-item-text">{joke.text}</p></li>
+                      )
+                    })}
+                  </ul>
+                </h2>
+              </div>
+
+            </div>
           </div>
 
         </>
